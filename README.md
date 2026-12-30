@@ -70,7 +70,7 @@ Complexities describe the implementations in this repository, not counting array
 
 ## Getting started
 
-You need [Node.js](https://nodejs.org/). The project pins version 22 in `.tool-versions`.
+You need [Node.js](https://nodejs.org/). The project pins version 26 in `.tool-versions`.
 
 ```bash
 git clone https://github.com/marcelo-schreiber/3d-sort.git
@@ -91,7 +91,7 @@ npm run dev
 
 The Vitest suite has 100% line and branch coverage of the six algorithms and the array utilities. Cases include empty, single-element, already sorted, reversed, duplicate and negative inputs. The React components are not covered yet.
 
-On every push to `master` and every pull request, GitHub Actions type-checks, builds and tests the app on Node.js 22 and 24.
+On every push to `master` and every pull request, GitHub Actions type-checks, builds and tests the app on Node.js 24 and 26.
 
 ## Contributing
 
