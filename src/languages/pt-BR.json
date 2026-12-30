@@ -4,6 +4,8 @@
   "array_prefix": "O vetor tem ",
   "array_suffix": " elementos",
   "shuffle": "Embaralhar",
+  "slow_down": "Diminuir velocidade",
+  "speed_up": "Aumentar velocidade",
   "start": "Iniciar",
   "pause": "Pausar",
   "remove": "Remover",
