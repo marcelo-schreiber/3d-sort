@@ -14,10 +14,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      - name: Use Node.js 22.x
+      - name: Use Node.js 26.x
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: 26.x
           cache: "npm"
           cache-dependency-path: "package-lock.json"
 
@@ -46,10 +46,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      - name: Use Node.js 22.x
+      - name: Use Node.js 26.x
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: 26.x
           cache: "npm"
           cache-dependency-path: "package-lock.json"
 
