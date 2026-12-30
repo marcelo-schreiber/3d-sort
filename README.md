@@ -35,7 +35,7 @@
 
 ## How it works
 
-Every algorithm is a **JavaScript generator** that yields a snapshot of its state at each step:
+Every algorithm is a **JavaScript generator** that yields its current state at each step:
 
 ```ts
 yield { arr, idx: j, idx2: j + 1, pivot: j + 1, swapped: true };
@@ -66,7 +66,7 @@ This keeps the algorithms separate from the rendering:
 | [Quick sort](src/utils/sort/quicksort.ts)         | O(n log n) | O(n log n) | O(n²)      | O(n)        |
 | [Heap sort](src/utils/sort/heapsort.ts)           | O(n log n) | O(n log n) | O(n log n) | O(log n)    |
 
-Complexities describe the implementations in this repository, not counting the snapshots recorded for the animation. Bubble sort has no early exit, quick sort always pivots on the first element and sorts a copy of the array, and heap sort sifts down recursively.
+Complexities describe the implementations in this repository, not counting array copies made for the animation. Bubble sort has no early exit, quick sort always pivots on the first element and sorts a copy of the array, and heap sort sifts down recursively.
 
 ## Getting started
 
@@ -91,7 +91,7 @@ npm run dev
 
 The Vitest suite has 100% line and branch coverage of the six algorithms and the array utilities. Cases include empty, single-element, already sorted, reversed, duplicate and negative inputs. The React components are not covered yet.
 
-On every push to `master` and every pull request, GitHub Actions type-checks, builds and tests the app on Node.js 18 and 20.
+On every push to `master` and every pull request, GitHub Actions type-checks, builds and tests the app on Node.js 22 and 24.
 
 ## Contributing
 
