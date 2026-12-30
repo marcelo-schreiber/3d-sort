@@ -164,7 +164,7 @@ function CanvasMain() {
           >
             {play ? (
               <span className="flex items-center justify-center">
-                Pausar <BsPause className="ml-2" />
+                {t("pause")} <BsPause className="ml-2" />
               </span>
             ) : (
               <span className="flex items-center justify-center">
