@@ -30,7 +30,7 @@
 | UI             | React 19, TypeScript, Tailwind CSS 4, i18next        |
 | 3D & animation | Three.js, React Three Fiber, drei, React Spring      |
 | Build & PWA    | Vite 7, vite-plugin-pwa (Workbox)                    |
-| Quality        | Vitest, GitHub Actions                               |
+| Quality        | Vitest, GitHub Actions, Lighthouse CI                |
 | Hosting        | Netlify, with a deploy preview for each pull request |
 
 ## How it works
@@ -91,7 +91,7 @@ npm run dev
 
 The Vitest suite has 100% line and branch coverage of the six algorithms and the array utilities. Cases include empty, single-element, already sorted, reversed, duplicate and negative inputs. The React components are not covered yet.
 
-On every push to `master` and every pull request, GitHub Actions type-checks, builds and tests the app on Node.js 24 and 26.
+On every push to `master` and every pull request, GitHub Actions type-checks, builds and tests the app on Node.js 24 and 26. Pull requests also get a Lighthouse audit, which fails if the accessibility score drops below 90.
 
 ## Contributing
 
