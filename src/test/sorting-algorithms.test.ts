@@ -273,6 +273,40 @@ describe("Algorithm Comparison", () => {
   });
 });
 
+describe("Swap animation", () => {
+  // The scene slides the two bars of a swapped step into each other's place, so
+  // the next step must hold exactly that array. The bars also need to be drawn
+  // at rest in the previous step, or they jump instead of sliding.
+  it.each([
+    ["bubbleSort", bubbleSort],
+    ["heapSort", heapSort],
+    ["insertionSort", insertionSort],
+    ["quickSort", quickSort],
+    ["selectionSort", selectionSort],
+  ])("%s yields each swap before applying it", (_name, sort) => {
+    const steps: any[] = [];
+    const generator: Generator<any, any, unknown> = sort([5, 3, 8, 1, 7, 2, 6, 4]);
+    let result = generator.next();
+    while (!result.done) {
+      steps.push({ ...result.value, arr: [...result.value.arr] });
+      result = generator.next();
+    }
+    steps.push({ ...result.value, arr: [...result.value.arr] });
+
+    const swaps = steps.flatMap((step, i) => (step.swapped ? [i] : []));
+    expect(swaps.length).toBeGreaterThan(0);
+
+    swaps.forEach((i) => {
+      const { arr, idx, idx2 } = steps[i];
+      const expected = [...arr];
+      [expected[idx], expected[idx2]] = [arr[idx2], arr[idx]];
+      expect(steps[i + 1].arr).toEqual(expected);
+      expect(steps[i - 1].swapped).not.toBe(true);
+      expect(steps[i - 1].arr).toEqual(arr);
+    });
+  });
+});
+
 describe("Edge Cases", () => {
   it("should handle large arrays", () => {
     const largeArray = Array.from({ length: 100 }, () =>

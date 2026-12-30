@@ -7,7 +7,10 @@ export default function* selectionSort(arr: number[]) {
       }
       yield { arr: arr, idx: minIndex, pivot: j };
     }
-    [arr[i], arr[minIndex]] = [arr[minIndex], arr[i]];
+    if (minIndex !== i) {
+      yield { arr: arr, idx: i, idx2: minIndex, pivot: minIndex, swapped: true };
+      [arr[i], arr[minIndex]] = [arr[minIndex], arr[i]];
+    }
   }
 
   return { arr: arr, idx: -1, pivot: -1 };
