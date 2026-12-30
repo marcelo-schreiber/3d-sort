@@ -4,6 +4,8 @@
   "array_prefix": "The array has ",
   "array_suffix": " elements",
   "shuffle": "Shuffle",
+  "slow_down": "Slow down",
+  "speed_up": "Speed up",
   "start": "Start",
   "pause": "Pause",
   "remove": "Remove",

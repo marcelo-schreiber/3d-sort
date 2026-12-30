@@ -103,7 +103,7 @@ function CanvasMain() {
   };
 
   return (
-    <div className="w-full h-[calc(100vh-24rem)]">
+    <main className="w-full h-[calc(100vh-24rem)]">
       <SortCanvas array={array} boxes={boxes} />
 
       <div className="text-slate-800 font-bold text-xl text-center">
@@ -151,6 +151,7 @@ function CanvasMain() {
         <div className="w-full flex justify-center align-center">
           <button
             onClick={slowDown}
+            aria-label={t("slow_down")}
             disabled={speedIndex <= 0}
             className={`bg-slate-300 hover:bg-slate-400 text-slate-800 font-bold py-2 px-4 rounded border-0 cursor-pointer ${
               speedIndex <= 0 && "bg-slate-200"
@@ -174,6 +175,7 @@ function CanvasMain() {
           </button>
           <button
             onClick={speedUp}
+            aria-label={t("speed_up")}
             disabled={speedIndex >= SPEEDS.length - 1}
             className={`bg-slate-300 hover:bg-slate-400 text-slate-800 font-bold py-2 px-4 rounded border-0 cursor-pointer ${
               speedIndex >= SPEEDS.length - 1 && "bg-slate-200"
@@ -205,7 +207,7 @@ function CanvasMain() {
       <h1 className="text-lg text-slate-800 text-center mt-6">
         {t("array_prefix")} <b>{array.length}</b> {t("array_suffix")}
       </h1>
-    </div>
+    </main>
   );
 }
 
