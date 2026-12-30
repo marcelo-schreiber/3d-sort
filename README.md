@@ -1,130 +1,104 @@
-# 3D Sort
-
 <div align="center">
 
-![Demonstration](.github/assets/demo.gif)
+# 3D Sort
 
-A 3D sorting algorithm Progressive Web App (PWA).
+**Watch six classic sorting algorithms run step by step, in an interactive 3D scene.**
 
-[**Try it out »**](https://3dsort.marcelo-schreiber.com/)
+[![Tests](https://github.com/marcelo-schreiber/3d-sort/actions/workflows/test.yml/badge.svg?branch=master)](https://github.com/marcelo-schreiber/3d-sort/actions/workflows/test.yml)
+[![Netlify Status](https://api.netlify.com/api/v1/badges/0df0640d-32b2-47e8-b9be-015a8818b9d6/deploy-status)](https://app.netlify.com/projects/3dsort/deploys)
+[![License](https://img.shields.io/github/license/marcelo-schreiber/3d-sort)](LICENSE)
 
-[Getting Started](#getting-started) · [Report Bug](https://github.com/marcelo-schreiber/3d-sort/issues) · [Request Feature](https://github.com/marcelo-schreiber/3d-sort/issues)
+### [Live demo → 3dsort.marcelo-schreiber.com](https://3dsort.marcelo-schreiber.com/)
+
+<img src=".github/assets/demo.gif" alt="Bubble sort and heap sort animating coloured 3D bars while the camera orbits the scene" width="720" />
 
 </div>
 
-## Table of Contents
+## Overview
 
-1. [About The Project](#about-the-project)
-   - [Built With](#built-with)
-2. [Getting Started](#getting-started)
-3. [How to Test](#how-to-test)
-   - [Running Tests](#running-tests)
-   - [Test Coverage](#test-coverage)
-4. [CI/CD Pipeline](#cicd-pipeline)
-   - [Automated Testing](#automated-testing)
-   - [Build Validation](#build-validation)
-   - [Quality Gates](#quality-gates)
-5. [Contributing](#contributing)
-6. [Contact](#contact)
+3D Sort is an installable web app for learning how sorting algorithms behave. Each sort is broken into steps that you can play, pause, speed up or advance by hand while orbiting the camera around the array.
 
-## About The Project
+- **Playback control:** autoplay from 0.5x to 20x, or move one step at a time
+- **Editable input:** shuffle the array, or add and remove elements
+- **Works offline:** a Progressive Web App that can be installed on desktop and mobile
+- **Bilingual:** English and Brazilian Portuguese, chosen from the browser language
 
-[![GitHub license](https://img.shields.io/github/license/marcelo-schreiber/3d-sort)](https://github.com/marcelo-schreiber/3d-sort/blob/main/LICENSE)
+## Tech stack
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/0df0640d-32b2-47e8-b9be-015a8818b9d6/deploy-status)](https://app.netlify.com/projects/3dsort/deploys)
+| Area           | Tools                                                |
+| -------------- | ---------------------------------------------------- |
+| UI             | React 19, TypeScript, Tailwind CSS 4, i18next        |
+| 3D & animation | Three.js, React Three Fiber, drei, React Spring      |
+| Build & PWA    | Vite 7, vite-plugin-pwa (Workbox)                    |
+| Quality        | Vitest, GitHub Actions                               |
+| Hosting        | Netlify, with a deploy preview for each pull request |
 
-This project helps users understand how sorting algorithms work in a visual and interactive way. It supports offline usage thanks to PWA technology and lets users control the speed of animations to match their learning pace.
+## How it works
 
-## Features
+Every algorithm is a **JavaScript generator** that yields a snapshot of its state at each step:
 
-- Offline and app support (PWA)
-- Choose from multiple sorting algorithms
-- Adjustable animation speed
-- Mobile responsive
+```ts
+yield { arr, idx: j, idx2: j + 1, pivot: j + 1, swapped: true };
+```
 
-## Algorithms Implemented
+```mermaid
+flowchart LR
+    A[Sorting generator] -- yields a step --> B[React state]
+    B -- array and active indices --> C[React Three Fiber scene]
+    C --> D[Spring-animated bars]
+    E["Play, pause, speed, next step"] -- calls next --> A
+```
 
-- Bubble Sort
-- Selection Sort
-- Insertion Sort
-- Merge Sort
-- Quick Sort
-- Heap Sort
+This keeps the algorithms separate from the rendering:
 
-### Built With
+- **Playback is simple.** Pausing means not calling `next()`, and changing speed only changes the delay between calls.
+- **Algorithms are testable without a browser or WebGL.** Tests run each generator to the end and check the result.
+- **Adding an algorithm is a small change.** Write a generator and register it in `ALG_MAP`.
 
-- [React](https://reactjs.org/)
-- [TypeScript](https://www.typescriptlang.org/)
-- [Three.js](https://threejs.org/)
-- [@react-three/fiber](https://docs.pmnd.rs/react-three-fiber/getting-started/introduction) by [Poimandres](https://github.com/pmndrs)
-- [Vite](https://vitejs.dev/)
-- [Vite PWA Plugin](https://vite-pwa-org.netlify.app/)
-- [React Icons](https://react-icons.github.io/react-icons/)
+## Algorithms
 
-## Getting Started
+| Algorithm                                       | Best       | Average    | Worst      | Extra space |
+| ----------------------------------------------- | ---------- | ---------- | ---------- | ----------- |
+| [Bubble sort](src/utils/sort/bubblesort.ts)       | O(n²)      | O(n²)      | O(n²)      | O(1)        |
+| [Selection sort](src/utils/sort/selectionsort.ts) | O(n²)      | O(n²)      | O(n²)      | O(1)        |
+| [Insertion sort](src/utils/sort/insertionsort.ts) | O(n)       | O(n²)      | O(n²)      | O(1)        |
+| [Merge sort](src/utils/sort/mergesort.ts)         | O(n log n) | O(n log n) | O(n log n) | O(n)        |
+| [Quick sort](src/utils/sort/quicksort.ts)         | O(n log n) | O(n log n) | O(n²)      | O(n)        |
+| [Heap sort](src/utils/sort/heapsort.ts)           | O(n log n) | O(n log n) | O(n log n) | O(log n)    |
 
-### `npm install`
+Complexities describe the implementations in this repository, not counting the snapshots recorded for the animation. Bubble sort has no early exit, quick sort always pivots on the first element and sorts a copy of the array, and heap sort sifts down recursively.
 
-Installs all necessary dependencies.
+## Getting started
 
-### `npm run dev`
-
-Starts the app in development mode.
-
-The page will automatically reload if you make edits.
-
-## How to Test
-
-This project includes a comprehensive test suite with 82+ tests covering sorting algorithm correctness, edge cases, and visualization data validation.
-
-### Running Tests
+You need [Node.js](https://nodejs.org/). The project pins version 22 in `.tool-versions`.
 
 ```bash
-# Run tests in watch mode (interactive)
-npm run test
-
-# Run tests once and exit
-npm run test:run
-
-# Run tests with UI (browser-based test runner)
-npm run test:ui
+git clone https://github.com/marcelo-schreiber/3d-sort.git
+cd 3d-sort
+npm install
+npm run dev
 ```
 
+| Command                 | Description                             |
+| ----------------------- | --------------------------------------- |
+| `npm run dev`           | Start the development server            |
+| `npm run build`         | Type-check and build for production     |
+| `npm run preview`       | Serve the production build locally      |
+| `npm run test:run`      | Run the test suite once                 |
+| `npm run test:coverage` | Run the tests and report code coverage  |
 
-## CI/CD Pipeline
+## Testing and CI
 
-This project uses GitHub Actions for continuous integration and deployment with comprehensive testing and quality assurance:
+The Vitest suite has 100% line and branch coverage of the six algorithms and the array utilities. Cases include empty, single-element, already sorted, reversed, duplicate and negative inputs. The React components are not covered yet.
 
-### Automated Testing
-
-- **Test Workflow** (`test.yml`): Runs on every push and pull request
-  - **Multi-Node Testing**: Tests against Node.js 18.x and 20.x
-  - **Comprehensive Test Suite**: Runs the full test suite with 82+ tests
-  - **Coverage Reports**: Generates and uploads test coverage to Codecov
-  - **TypeScript Validation**: Ensures code compiles without errors
-  - **Separate Jobs**: `test`, `lint`, and `test-coverage` for parallel execution
-
-
-### Workflows
-
-```text
-.github/workflows/
-├── test.yml        # Comprehensive test suite with multi-node testing
-└── build.yml       # Build validation and Lighthouse performance testing
-```
+On every push to `master` and every pull request, GitHub Actions type-checks, builds and tests the app on Node.js 18 and 20.
 
 ## Contributing
 
-Contributions make the open source community amazing. Any contributions you make are **greatly appreciated**.
+Bug reports and ideas are welcome in the [issues](https://github.com/marcelo-schreiber/3d-sort/issues). To contribute code, fork the repository, create a branch and open a pull request.
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature`)
-3. Commit your changes (`git commit -m 'Add new feature'`)
-4. Push to the branch (`git push origin feature`)
-5. Open a Pull Request
+## Author
 
-## Contact
+**Marcelo Schreiber** · [GitHub](https://github.com/marcelo-schreiber) · [Email](mailto:marcelorissette15@gmail.com)
 
-- Email: <marcelorissette15@gmail.com>
-- Project Link: [https://github.com/marcelo-schreiber/3d-sort](https://github.com/marcelo-schreiber/3d-sort)
-
+Released under the [MIT License](LICENSE).
