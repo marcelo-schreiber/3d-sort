@@ -29,8 +29,9 @@ function* partition(arr: number[], start: number, before: number): any {
 
     if (arr[index] < pivot) {
       pivotRank++;
-      // Swap elements and yield swapped state
-      [arr[index], arr[pivotRank]] = [arr[pivotRank], arr[index]];
+      if (index === pivotRank) continue; // Already in place
+
+      // Yield the swap before applying it, so the bars animate into place
       yield {
         arr: [...arr],
         idx: index,
@@ -38,19 +39,16 @@ function* partition(arr: number[], start: number, before: number): any {
         pivot: pivotRank,
         swapped: true,
       };
+      [arr[index], arr[pivotRank]] = [arr[pivotRank], arr[index]];
     }
   }
 
   // Finally swap pivot into its correct place if needed
   if (pivotRank !== start) {
+    const step = { idx: start, idx2: pivotRank, pivot: pivotRank };
+    yield { arr: [...arr], ...step, swapped: false };
+    yield { arr: [...arr], ...step, swapped: true };
     [arr[pivotRank], arr[start]] = [arr[start], arr[pivotRank]];
-    yield {
-      arr: [...arr],
-      idx: start,
-      idx2: pivotRank,
-      pivot: pivotRank,
-      swapped: true,
-    };
   }
 
   // Recursive calls

@@ -6,12 +6,15 @@ export default function* insertionSort(arr: number[]) {
     // Yield initial pivot without swap
     yield { arr: [...arr], pivot: i + 1, idx: -1, idx2: -1 };
 
-    while (j > 0 && arr[j - 1] > arr[j]) {
-      // Swap elements
-      [arr[j], arr[j - 1]] = [arr[j - 1], arr[j]];
+    while (j > 0) {
+      // Yield comparison: idx2 = j, idx = j - 1, pivot stays i
+      yield { arr: [...arr], pivot: i + 1, idx2: j, idx: j - 1 };
 
-      // Yield swap info: idx2 = j, idx = j - 1, pivot stays i
+      if (arr[j - 1] <= arr[j]) break;
+
+      // Yield the swap before applying it, so the bars animate into place
       yield { arr: [...arr], pivot: i + 1, idx2: j, idx: j - 1, swapped: true };
+      [arr[j], arr[j - 1]] = [arr[j - 1], arr[j]];
 
       j--;
     }

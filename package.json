@@ -35,12 +35,17 @@
     "@vitest/coverage-v8": "^4.1.12",
     "@vitest/ui": "^4.1.12",
     "autoprefixer": "^10.4.23",
-    "jsdom": "^26.1.0",
+    "jsdom": "^31.3.0",
     "postcss": "^8.5.35",
     "tailwindcss": "^4.1.18",
     "typescript": "^5.9.3",
     "vite": "^7.3.8",
     "vite-plugin-pwa": "^1.2.0",
     "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "workbox-build": {
+      "glob": "^15.0.20"
+    }
   }
 }

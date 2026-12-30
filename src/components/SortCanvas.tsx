@@ -5,13 +5,13 @@ import Box from "./box";
 
 type TBox = {
   idx: number;
-  idx2: number;
+  idx2?: number;
   pivot?: number;
   swapped?: boolean;
   arr: number[];
 };
 
-export function SortCanvas({ array, boxes }: { array: number[]; boxes: TBox }) {
+export default function SortCanvas({ array, boxes }: { array: number[]; boxes: TBox }) {
   return (
     <Canvas
       camera={{ fov: 55, position: [0, 6, 14], near: 0.1, far: 2000 }}
@@ -39,11 +39,9 @@ export function SortCanvas({ array, boxes }: { array: number[]; boxes: TBox }) {
         const isActive = isA || isB;
 
         const baseX = -array.length + 2 * idx;
-        const swapX = isA
-          ? -array.length + 2 * boxes.idx2
-          : isB
-          ? -array.length + 2 * boxes.idx
-          : baseX;
+        // Some steps highlight a single bar, so idx2 can be missing
+        const swapIdx = (isA ? boxes.idx2 : isB ? boxes.idx : idx) ?? idx;
+        const swapX = -array.length + 2 * swapIdx;
 
         return (
           <Box

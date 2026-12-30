@@ -1,6 +1,5 @@
-import { useState, useEffect } from "react";
+import { lazy, Suspense, useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { SortCanvas } from "./SortCanvas";
 
 // algorithms
 import bubbleSort from "@/utils/sort/bubblesort";
@@ -25,6 +24,9 @@ import {
   BsSkipForward,
   BsSkipBackward,
 } from "react-icons/bs";
+
+// Three.js is most of the bundle, so load it after the controls are on screen
+const SortCanvas = lazy(() => import("./SortCanvas"));
 
 const SPEEDS = [0.5, 0.7, 1, 1.5, 2, 5, 10, 20];
 const BASE_DELAY = 1000; // Base delay of 1 second at 1x speed
@@ -104,7 +106,9 @@ function CanvasMain() {
 
   return (
     <main className="w-full h-[calc(100vh-24rem)]">
-      <SortCanvas array={array} boxes={boxes} />
+      <Suspense fallback={<div className="h-full min-h-96" />}>
+        <SortCanvas array={array} boxes={boxes} />
+      </Suspense>
 
       <div className="text-slate-800 font-bold text-xl text-center">
         <code>{JSON.stringify(array, null, 2)}</code>
